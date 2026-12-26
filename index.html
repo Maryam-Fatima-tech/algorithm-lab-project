@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Algorithm Lab</h1>
+  <p>Watch searching and sorting run, hear them, then measure which one wins. Built by <b>Maryam Fatima</b> &middot; DSA Project</p>
+</header>
+<main>
+  <section class="panel controls">
+    <label>Algorithm
+      <select id="algo">
+        <optgroup label="Searching">
+          <option value="linear">Linear Search</option>
+          <option value="binary">Binary Search</option>
+        </optgroup>
+        <optgroup label="Sorting" >
+          <option value="bubble" selected>Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+        </optgroup>
+      </select>
+    </label>
+    <label class="wide">Your data (comma separated, positive numbers, max 60)
+      <span class="row"><input id="data" type="text"><button id="apply">Use data</button></span>
+    </label>
+    <label>Random size <output id="sizeOut">20</output>
+      <span class="row"><input id="size" type="range" min="5" max="60" value="20"><button id="rand">Random</button></span>
+    </label>
+    <label>Search target
+      <input id="target" type="number" placeholder="e.g. 42">
+    </label>
+    <label>Speed
+      <input id="spd" type="range" min="1" max="100" value="60">
+    </label>
+    <label class="check"><input id="snd" type="checkbox"> Sound</label>
+    <div class="row btns">
+      <button id="start" class="primary">Start</button>
+      <button id="pause">Pause</button>
+      <button id="step">Step</button>
+      <button id="reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div id="bars" aria-label="Array visualisation"></div>
+    <p id="status" role="status">Pick an algorithm and press Start.</p>
+    <ul class="legend">
+      <li><i class="k cmp"></i>Comparing</li><li><i class="k swap"></i>Swap / write</li>
+      <li><i class="k pivot"></i>Pivot</li><li><i class="k sorted"></i>Sorted / found</li>
+    </ul>
+  </section>
+
+  <section class="stats">
+    <div><span id="cmp">0</span><small>Comparisons</small></div>
+    <div><span id="swp">0</span><small>Swaps / writes</small></div>
+    <div><span id="time">-</span><small>Execution time (no animation)</small></div>
+  </section>
+
+  <section class="panel">
+    <h2>Complexity</h2>
+    <p id="note" class="note"></p>
+    <div class="scroll">
+    <table id="cx">
+      <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="note">Click a row to select that algorithm.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Compare the sorting algorithms</h2>
+    <p class="note">Runs all four sorts on the same random arrays (50 to 1500 items). Both axes are scaled so small and large values stay readable.</p>
+    <div class="row">
+      <select id="metric">
+        <option value="time">Execution time (ms)</option>
+        <option value="cmp">Comparisons</option>
+        <option value="swp">Swaps / writes</option>
+      </select>
+      <button id="bench" class="primary">Run comparison</button>
+    </div>
+    <canvas id="chart" width="900" height="360"></canvas>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
